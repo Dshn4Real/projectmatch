@@ -70,7 +70,7 @@ export function SquadFinalizeModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.85, y: 30 }}
           transition={{ type: 'spring', damping: 20, stiffness: 200 }}
-          className="relative z-50 w-full max-w-xl bg-white border-2 border-violet-200 rounded-3xl p-8 text-center space-y-6 shadow-[0_30px_90px_-20px_rgba(124,58,237,0.35)] my-auto"
+          className="relative z-50 w-full max-w-xl bg-paper-50 border-2 border-violet-200 dark:border-violet-400/40 rounded-3xl p-8 text-center space-y-6 shadow-[0_30px_90px_-20px_rgba(124,58,237,0.35)] my-auto"
         >
           {/* Top Pulsing Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-xs font-mono font-bold shadow-lg shadow-violet-500/30 animate-bounce">

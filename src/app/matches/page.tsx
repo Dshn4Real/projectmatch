@@ -9,15 +9,14 @@ import { CandidateProfile } from '@/types';
 import { GlassCard } from '@/components/app/GlassCard';
 import { Badge } from '@/components/app/Badge';
 import { Button } from '@/components/app/Button';
+import { PageHeader } from '@/components/app/PageHeader';
 import { CandidateProfileModal } from '@/components/profile/CandidateProfileModal';
 import {
   Check,
   X,
   Sparkles,
-  Users,
   Clock,
   ArrowRight,
-  Layers,
   HeartHandshake,
 } from 'lucide-react';
 
@@ -38,26 +37,19 @@ export default function MatchesPage() {
   return (
     <div className="space-y-10 max-w-5xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-soft/[0.08] pb-6">
-        <div>
-          <Badge variant="outline" className="text-cyan-700 border-cyan-200 bg-cyan-50">
-            PIPELINE & CONNECTIONS
-          </Badge>
-          <h1 className="text-3xl font-extrabold text-ink tracking-tight pt-1">
-            Discovery & Invitations
-          </h1>
-          <p className="text-sm text-ink-muted">
-            Manage your outgoing squad invitations, incoming candidate responses, and active rosters.
-          </p>
-        </div>
-
+      <PageHeader
+        tone="cyan"
+        eyebrow="PIPELINE"
+        title="Matches & invitations"
+        description="Review outgoing invites, candidate replies, and the active squad roster."
+      >
         <Link href="/discover">
           <Button variant="glow" size="md" className="gap-2">
             <Sparkles className="w-4 h-4" />
-            <span>Discover More Candidates</span>
+            <span>Discover more</span>
           </Button>
         </Link>
-      </div>
+      </PageHeader>
 
       {/* 1. Pending Invitations Section (with instant Accept/Decline action) */}
       <div className="space-y-4">
@@ -65,7 +57,7 @@ export default function MatchesPage() {
           <h2 className="text-lg font-bold text-ink tracking-tight flex items-center gap-2">
             <Clock className="w-4 h-4 text-amber-500" />
             <span>Pending Squad Invitations</span>
-            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
               {pendingInvitations.length}
             </span>
           </h2>
@@ -166,7 +158,7 @@ export default function MatchesPage() {
           <h2 className="text-lg font-bold text-ink tracking-tight flex items-center gap-2">
             <HeartHandshake className="w-4 h-4 text-emerald-600" />
             <span>Accepted Squad Roster</span>
-            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+            <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
               {acceptedInvitations.length}
             </span>
           </h2>
@@ -239,7 +231,7 @@ export default function MatchesPage() {
                   fill
                   className="object-cover"
                 />
-                <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-mono font-bold text-violet-700 border border-violet-200">
+                <div className="chip-on-photo absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold">
                   {candidate.matchScore || 90}%
                 </div>
               </div>

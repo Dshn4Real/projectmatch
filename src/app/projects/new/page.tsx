@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useStore } from '@/components/app/StoreProvider';
 import { ProjectDomain, ProjectRequirement } from '@/types';
 import { GlassCard } from '@/components/app/GlassCard';
-import { Badge } from '@/components/app/Badge';
 import { Button } from '@/components/app/Button';
+import { PageHeader } from '@/components/app/PageHeader';
 import { Sparkles, X } from 'lucide-react';
 
 export default function NewProjectPage() {
@@ -85,17 +85,12 @@ export default function NewProjectPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-8 pb-16">
       {/* Header */}
-      <div className="space-y-2 border-b border-ink-soft/[0.08] pb-6">
-        <Badge variant="outline" className="text-cyan-700 border-cyan-200 bg-cyan-50">
-          CREATION ENGINE
-        </Badge>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-          Create Project Requirement
-        </h1>
-        <p className="text-sm text-ink-muted">
-          Our mathematical match engine will rank candidates based on your domain-specific weights.
-        </p>
-      </div>
+      <PageHeader
+        tone="cyan"
+        eyebrow="NEW PROJECT"
+        title="Create a requirement"
+        description="Matching ranks candidates from your domain weights, skills, and hours."
+      />
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <GlassCard variant="elevated" className="p-6 sm:p-8 space-y-6 border-ink-soft/10">
@@ -114,8 +109,8 @@ export default function NewProjectPage() {
                     onClick={() => setDomain(d)}
                     className={`p-3.5 rounded-2xl border text-xs font-mono font-bold transition-all ${
                       domain === d
-                        ? 'border-violet-400 bg-violet-50 text-violet-700 shadow-sm'
-                        : 'border-ink-soft/10 bg-white/50 text-ink-muted hover:text-ink hover:bg-white'
+                        ? 'border-violet-400 bg-violet-50 text-violet-700 shadow-sm dark:bg-violet-500/20 dark:text-violet-200 dark:border-violet-400/40'
+                        : 'border-ink-soft/10 bg-paper-50/50 text-ink-muted hover:text-ink hover:bg-paper-50'
                     }`}
                   >
                     {d}
@@ -138,7 +133,7 @@ export default function NewProjectPage() {
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. NeuroFlow: Autonomous Swarm Workspace"
                 required
-                className="w-full bg-white border border-ink-soft/10 rounded-2xl px-4 py-3 text-sm text-ink placeholder:text-ink-muted/50 focus:outline-none focus:border-violet-400 transition-colors"
+                className="w-full bg-paper-50 border border-ink-soft/10 rounded-2xl px-4 py-3 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-violet-400 transition-colors"
               />
             </div>
 
@@ -153,7 +148,7 @@ export default function NewProjectPage() {
                 rows={4}
                 placeholder="Describe your MVP goal, technical challenges, and what kind of team dynamic you are forming..."
                 required
-                className="w-full bg-white border border-ink-soft/10 rounded-2xl p-4 text-sm text-ink placeholder:text-ink-muted/50 focus:outline-none focus:border-violet-400 transition-colors"
+                className="w-full bg-paper-50 border border-ink-soft/10 rounded-2xl p-4 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-violet-400 transition-colors"
               />
             </div>
           </div>
@@ -172,7 +167,7 @@ export default function NewProjectPage() {
                 onKeyDown={handleAddSkill}
                 aria-label="Add required skill"
                 placeholder="Type skill & press enter (e.g. PyTorch, Rust, Go)..."
-                className="flex-1 bg-white border border-ink-soft/10 rounded-2xl px-4 py-2.5 text-xs text-ink placeholder:text-ink-muted/50 focus:outline-none focus:border-violet-400"
+                className="flex-1 bg-paper-50 border border-ink-soft/10 rounded-2xl px-4 py-2.5 text-xs text-ink placeholder:text-ink-muted focus:outline-none focus:border-violet-400"
               />
               <Button type="button" variant="secondary" size="sm" onClick={handleAddSkill}>
                 Add Skill
@@ -252,7 +247,7 @@ export default function NewProjectPage() {
                 onKeyDown={handleAddInterest}
                 aria-label="Add preferred interest"
                 placeholder="e.g. Autonomous Agents, Open Source..."
-                className="flex-1 bg-white border border-ink-soft/10 rounded-2xl px-4 py-2.5 text-xs text-ink placeholder:text-ink-muted/50 focus:outline-none focus:border-violet-400"
+                className="flex-1 bg-paper-50 border border-ink-soft/10 rounded-2xl px-4 py-2.5 text-xs text-ink placeholder:text-ink-muted focus:outline-none focus:border-violet-400"
               />
               <Button type="button" variant="secondary" size="sm" onClick={handleAddInterest}>
                 Add

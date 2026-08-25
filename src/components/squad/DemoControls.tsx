@@ -107,7 +107,7 @@ export function DemoControls({
                           animate={{ opacity: 1, x: 0 }}
                           exit={reduceMotion ? undefined : { opacity: 0, x: 20 }}
                           transition={{ duration: reduceMotion ? 0 : 0.2 }}
-                          className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/70 border border-ink-soft/[0.06]"
+                          className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-paper-50/70 border border-ink-soft/[0.06]"
                         >
                           <div className="flex items-center gap-2 min-w-0">
                             <div className="relative w-7 h-7 rounded-lg overflow-hidden shrink-0 border border-ink-soft/10">
@@ -185,7 +185,7 @@ export function DemoControls({
                           <button
                             key={c.id}
                             onClick={() => handlePick(c.id)}
-                            className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-white/70 hover:bg-violet-50 border border-ink-soft/[0.06] hover:border-violet-200 transition-colors text-left"
+                            className="flex items-center gap-2 px-2.5 py-2 rounded-xl bg-paper-50/70 hover:bg-violet-50 dark:hover:bg-violet-500/15 border border-ink-soft/[0.06] hover:border-violet-200 transition-colors text-left"
                           >
                             <div className="relative w-7 h-7 rounded-lg overflow-hidden shrink-0 border border-ink-soft/10">
                               <Image src={c.avatar} alt={c.name} fill className="object-cover" />

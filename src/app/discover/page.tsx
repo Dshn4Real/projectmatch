@@ -17,9 +17,9 @@ export default function DiscoverPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Top Banner / Domain Context Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ink-soft/[0.08] pb-6">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 border-b border-ink-soft/15 pb-6">
+        <div className="space-y-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="domain" domain={activeProject.domain}>
               {activeProject.domain}
             </Badge>
@@ -27,10 +27,10 @@ export default function DiscoverPage() {
               Target: {activeProject.requiredAvailabilityHrs}h/wk
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
             {activeProject.title}
           </h1>
-          <p className="text-xs sm:text-sm text-ink-muted max-w-xl">
+          <p className="text-sm text-ink-muted max-w-xl leading-relaxed">
             {activeProject.description}
           </p>
         </div>
@@ -43,7 +43,7 @@ export default function DiscoverPage() {
               hoverEffect
               className="p-3 px-4 flex items-center gap-3 border-violet-200"
             >
-              <div className="w-9 h-9 rounded-xl bg-violet-100 border border-violet-200 flex items-center justify-center text-violet-600">
+              <div className="w-9 h-9 rounded-xl bg-violet-100 border border-violet-200 flex items-center justify-center text-violet-700">
                 <Users className="w-5 h-5" />
               </div>
               <div className="text-left">
@@ -87,12 +87,12 @@ export default function DiscoverPage() {
                     key={slotIdx}
                     className={`aspect-square rounded-2xl border flex flex-col items-center justify-center text-center transition-all ${
                       memberId
-                        ? 'border-violet-300 bg-violet-50 text-ink'
+                        ? 'border-violet-300 bg-violet-50 text-violet-700'
                         : 'border-dashed border-ink-soft/15 bg-ink-soft/[0.02] text-ink-muted/50'
                     }`}
                   >
                     {memberId ? (
-                      <span className="text-xs font-mono font-bold text-violet-700">
+                      <span className="text-[10px] font-mono font-bold text-ink px-1">
                         {slotIdx === 0 ? 'DISHAUN' : `M${slotIdx + 1}`}
                       </span>
                     ) : (

@@ -4,11 +4,10 @@ import React from 'react';
 import Link from 'next/link';
 import { useStore } from '@/components/app/StoreProvider';
 import { GlassCard } from '@/components/app/GlassCard';
-import { Badge } from '@/components/app/Badge';
 import { Button } from '@/components/app/Button';
+import { PageHeader } from '@/components/app/PageHeader';
 import {
   Bell,
-  CheckCircle2,
   Sparkles,
   UserPlus,
   Users,
@@ -36,31 +35,23 @@ export default function NotificationsPage() {
   return (
     <div className="space-y-8 max-w-4xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-soft/[0.08] pb-6">
-        <div>
-          <Badge variant="outline" className="text-violet-700 border-violet-200 bg-violet-50">
-            SYSTEM NOTIFICATIONS
-          </Badge>
-          <h1 className="text-3xl font-extrabold text-ink tracking-tight pt-1">
-            Activity & Squad Alerts
-          </h1>
-          <p className="text-sm text-ink-muted">
-            Real-time updates on candidate invitations, squad activations, and match engine refreshes.
-          </p>
-        </div>
-
-        {unreadCount > 0 && (
+      <PageHeader
+        eyebrow="ALERTS"
+        title="Activity"
+        description="Invites, squad launches, and match updates — all in one place."
+      >
+        {unreadCount > 0 ? (
           <Button
             variant="outline"
             size="sm"
             onClick={markNotificationsAsRead}
             className="gap-2 text-xs"
           >
-            <Check className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Mark All as Read ({unreadCount})</span>
+            <Check className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Mark all read ({unreadCount})</span>
           </Button>
-        )}
-      </div>
+        ) : null}
+      </PageHeader>
 
       {/* Notifications List */}
       <div className="space-y-3">
@@ -70,7 +61,7 @@ export default function NotificationsPage() {
               key={notif.id}
               variant={notif.read ? 'default' : 'elevated'}
               className={`p-5 flex items-start gap-4 transition-all ${
-                !notif.read ? 'border-violet-300 bg-white' : 'opacity-75'
+                !notif.read ? 'border-violet-300 bg-paper-50 dark:border-violet-400/40' : ''
               }`}
             >
               <div className="p-3 rounded-2xl bg-ink-soft/[0.04] border border-ink-soft/10 shrink-0 mt-0.5">
@@ -90,7 +81,7 @@ export default function NotificationsPage() {
                   </span>
                 </div>
 
-                <p className="text-xs text-ink-muted leading-relaxed font-light">{notif.body}</p>
+                <p className="text-xs text-ink-muted leading-relaxed">{notif.body}</p>
 
                 {notif.data?.squadId && (
                   <div className="pt-2">

@@ -127,14 +127,14 @@ export function SwipeCardDeck({ candidates }: SwipeCardDeckProps) {
       </div>
 
       {/* Card Deck Area (3 Cards Stack) */}
-      <div className="relative w-full aspect-[3/4.5] max-h-[580px]">
+      <div className="relative w-full aspect-[3/4.5] max-h-[580px] [perspective:1200px]">
         {remainingCandidates.length > 0 ? (
           <>
             {/* 3rd Card in Stack */}
             {thirdCandidate && (
               <motion.div
-                style={{ scale: thirdCardScale, y: thirdCardY }}
-                className="absolute inset-0 z-10 pointer-events-none opacity-60"
+                style={{ scale: thirdCardScale, y: thirdCardY, rotateY: -10 }}
+                className="absolute inset-0 z-10 pointer-events-none opacity-60 origin-bottom"
               >
                 <CandidateCard
                   candidate={thirdCandidate}
@@ -147,8 +147,8 @@ export function SwipeCardDeck({ candidates }: SwipeCardDeckProps) {
             {/* 2nd Card in Stack */}
             {nextCandidate && (
               <motion.div
-                style={{ scale: nextCardScale, y: nextCardY }}
-                className="absolute inset-0 z-20 pointer-events-none opacity-85"
+                style={{ scale: nextCardScale, y: nextCardY, rotateY: 8 }}
+                className="absolute inset-0 z-20 pointer-events-none opacity-85 origin-bottom"
               >
                 <CandidateCard
                   candidate={nextCandidate}
@@ -216,7 +216,7 @@ export function SwipeCardDeck({ candidates }: SwipeCardDeckProps) {
           <button
             onClick={() => handleSwipeComplete('left')}
             disabled={isAnimating}
-            className="w-16 h-16 rounded-full glass-panel border border-rose-200 hover:border-rose-300 bg-white/80 hover:bg-rose-50 text-rose-500 hover:text-rose-600 flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all disabled:opacity-50"
+            className="w-16 h-16 rounded-full glass-panel border border-rose-200 hover:border-rose-300 bg-paper-50/80 hover:bg-rose-50 dark:hover:bg-rose-500/20 text-rose-500 hover:text-rose-600 flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all disabled:opacity-50"
             aria-label="Pass Candidate (Left Arrow)"
             title="Pass (Left Arrow)"
           >
@@ -226,7 +226,7 @@ export function SwipeCardDeck({ candidates }: SwipeCardDeckProps) {
           {/* INFO / PROFILE MODAL BUTTON */}
           <button
             onClick={() => activeCandidate && setSelectedProfile(activeCandidate)}
-            className="w-12 h-12 rounded-full glass-panel border border-ink-soft/10 hover:border-ink-soft/20 bg-white/80 hover:bg-white text-ink-muted hover:text-ink flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all"
+            className="w-12 h-12 rounded-full glass-panel border border-ink-soft/10 hover:border-ink-soft/20 bg-paper-50/80 hover:bg-paper-50 text-ink-muted hover:text-ink flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all"
             aria-label="View Candidate Profile"
             title="View Profile"
           >

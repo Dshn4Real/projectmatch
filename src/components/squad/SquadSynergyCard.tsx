@@ -37,7 +37,7 @@ export function SquadSynergyCard({ analysis }: SquadSynergyCardProps) {
         </div>
 
         {/* AI Qualitative Summary */}
-        <div className="p-4 rounded-2xl bg-violet-50 border border-violet-200 text-xs sm:text-sm text-ink leading-relaxed font-light">
+        <div className="p-4 rounded-2xl bg-violet-50 border border-violet-200 text-xs sm:text-sm text-ink leading-relaxed">
           {analysis.synergySummary}
         </div>
 

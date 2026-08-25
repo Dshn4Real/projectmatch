@@ -7,8 +7,9 @@ import { useStore } from '@/components/app/StoreProvider';
 import { GlassCard } from '@/components/app/GlassCard';
 import { Badge } from '@/components/app/Badge';
 import { Button } from '@/components/app/Button';
+import { PageHeader } from '@/components/app/PageHeader';
 import { INITIAL_CANDIDATES } from '@/lib/mockData';
-import { Users, Sparkles, ArrowRight, Plus, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Plus, MessageSquare } from 'lucide-react';
 
 export default function SquadsOverviewPage() {
   const { squads, projects, currentUser } = useStore();
@@ -16,26 +17,18 @@ export default function SquadsOverviewPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-soft/[0.08] pb-6">
-        <div>
-          <Badge variant="outline" className="text-violet-700 border-violet-200 bg-violet-50">
-            FORMATION HUBS
-          </Badge>
-          <h1 className="text-3xl font-extrabold text-ink tracking-tight pt-1">
-            Active & Formed Squads
-          </h1>
-          <p className="text-sm text-ink-muted">
-            Track your 4-builder teams, member allocations, and launch readiness.
-          </p>
-        </div>
-
+      <PageHeader
+        eyebrow="SQUADS"
+        title="Active teams"
+        description="Track 4-person rosters, capacity, and launch readiness."
+      >
         <Link href="/projects/new">
           <Button variant="glow" size="md" className="gap-2">
             <Plus className="w-4 h-4" />
-            <span>Create New Squad Requirement</span>
+            <span>New project</span>
           </Button>
         </Link>
-      </div>
+      </PageHeader>
 
       {/* Squads List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

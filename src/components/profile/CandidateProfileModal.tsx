@@ -91,7 +91,7 @@ export function CandidateProfileModal({
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative z-50 w-full max-w-2xl max-h-[90vh] bg-white/95 border border-ink-soft/10 rounded-3xl shadow-[0_40px_100px_-24px_rgba(30,27,75,0.35)] overflow-hidden flex flex-col my-auto"
+            className="relative z-50 w-full max-w-2xl max-h-[90vh] bg-paper-50/95 border border-ink-soft/10 rounded-3xl shadow-[0_40px_100px_-24px_rgba(30,27,75,0.35)] overflow-hidden flex flex-col my-auto"
           >
             {/* Modal Header / Banner — large portrait, dark vignette kept for legibility */}
             <div className="relative h-48 sm:h-56 w-full bg-gradient-to-br from-violet-100 via-paper-200 to-cyan-50 shrink-0">
@@ -113,14 +113,14 @@ export function CandidateProfileModal({
               </button>
 
               {/* Team Compatibility Index Floating Badge */}
-              <div className="absolute top-4 left-4 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-white/95 backdrop-blur-xl border border-violet-200 text-violet-700 text-xs font-mono font-bold shadow-[0_0_20px_rgba(124,58,237,0.2)]">
-                <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+              <div className="chip-on-photo absolute top-4 left-4 z-20 flex items-center gap-2 px-3.5 py-1.5 rounded-2xl text-xs font-mono font-bold shadow-[0_0_20px_rgba(124,58,237,0.2)]">
+                <Sparkles className="w-3.5 h-3.5" />
                 <span>{matchScore}% TEAM COMPATIBILITY</span>
               </div>
 
               {/* Avatar & Main Identity */}
               <div className="absolute -bottom-6 left-6 z-20 flex items-end gap-4">
-                <div className="relative w-24 h-24 rounded-2xl overflow-hidden border-4 border-white shadow-2xl bg-paper-300">
+                <div className="relative w-24 h-24 rounded-2xl overflow-hidden border-4 border-paper-50 shadow-2xl bg-paper-300">
                   <Image
                     src={candidate.avatar}
                     alt={candidate.name}
@@ -176,7 +176,7 @@ export function CandidateProfileModal({
                 <h3 className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
                   About
                 </h3>
-                <p className="text-sm text-ink-muted leading-relaxed font-light">{candidate.bio}</p>
+                <p className="text-sm text-ink-muted leading-relaxed">{candidate.bio}</p>
               </div>
 
               {/* Technical Skills with Proficiency Levels */}
@@ -219,7 +219,7 @@ export function CandidateProfileModal({
                           {proj.tech.map((t) => (
                             <span
                               key={t}
-                              className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white text-ink-muted border border-ink-soft/[0.06]"
+                              className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-paper-50 text-ink-muted border border-ink-soft/[0.06]"
                             >
                               {t}
                             </span>
@@ -326,7 +326,7 @@ export function CandidateProfileModal({
             </div>
 
             {/* Modal Sticky Footer CTA */}
-            <div className="p-4 px-6 bg-white/95 border-t border-ink-soft/[0.08] flex items-center justify-between gap-4 shrink-0">
+            <div className="p-4 px-6 bg-paper-50/95 border-t border-ink-soft/[0.08] flex items-center justify-between gap-4 shrink-0">
               <Button variant="outline" size="md" onClick={onClose}>
                 Close
               </Button>

@@ -23,7 +23,7 @@ export function SquadMemberCard({
     return (
       <Link
         href="/discover"
-        className="group relative aspect-[3/4] rounded-3xl border-2 border-dashed border-ink-soft/15 hover:border-violet-400/60 bg-white/50 hover:bg-violet-50 p-5 flex flex-col items-center justify-center text-center transition-all cursor-pointer"
+        className="group relative aspect-[3/4] rounded-3xl border-2 border-dashed border-ink-soft/15 hover:border-violet-400/60 bg-paper-50/50 hover:bg-violet-50 dark:hover:bg-violet-500/10 p-5 flex flex-col items-center justify-center text-center transition-all cursor-pointer"
       >
         <div className="w-14 h-14 rounded-2xl bg-ink-soft/[0.04] group-hover:bg-violet-100 border border-ink-soft/10 group-hover:border-violet-300 flex items-center justify-center text-ink-muted/60 group-hover:text-violet-600 transition-all group-hover:scale-110">
           <Plus className="w-6 h-6" />
@@ -47,7 +47,7 @@ export function SquadMemberCard({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 260, damping: 24 }}
       onClick={() => onOpenProfile && onOpenProfile(member)}
-      className="group relative aspect-[3/4] rounded-3xl overflow-hidden bg-white border border-ink-soft/10 hover:border-violet-300 shadow-[0_20px_50px_-20px_rgba(30,27,75,0.3)] transition-all cursor-pointer flex flex-col justify-end"
+      className="group relative aspect-[3/4] rounded-3xl overflow-hidden bg-paper-50 border border-ink-soft/10 hover:border-violet-300 shadow-[0_20px_50px_-20px_rgba(30,27,75,0.3)] transition-all cursor-pointer flex flex-col justify-end"
     >
       {/* Background Avatar Image */}
       <Image

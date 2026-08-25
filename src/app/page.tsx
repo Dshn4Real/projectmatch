@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
 import {
   Sparkles,
   ArrowRight,
@@ -14,24 +15,34 @@ import {
   MessageSquare,
   ShieldCheck,
   Flame,
-  CheckCircle2,
 } from 'lucide-react';
 import { Button } from '@/components/app/Button';
 import { GlassCard } from '@/components/app/GlassCard';
 import { Badge } from '@/components/app/Badge';
+import { HeroCardStack } from '@/components/app/HeroCardStack';
 import { INITIAL_CANDIDATES } from '@/lib/mockData';
+
+gsap.registerPlugin(useGSAP);
 
 export default function HomePage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const heroCardRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    // GSAP Cinematic Entrance Sequence
-    const ctx = gsap.context(() => {
-      // Check reduced motion preference
+  useGSAP(
+    () => {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      gsap.set(['.hero-fade', '.step-rise', '.hero-stack-card', '.floating-badge', headlineRef.current], {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+      });
       if (prefersReducedMotion) return;
+
+      if (heroCardRef.current) {
+        gsap.set(heroCardRef.current, { transformPerspective: 1200 });
+      }
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -46,19 +57,29 @@ export default function HomePage() {
             y: 30,
             opacity: 0,
             duration: 0.8,
-            stagger: 0.15,
+            stagger: 0.12,
           },
           '-=0.6'
         )
         .from(
           heroCardRef.current,
           {
-            x: 60,
+            x: 80,
             opacity: 0,
-            scale: 0.95,
+            rotateY: 18,
             duration: 1.2,
           },
           '-=0.8'
+        )
+        .from(
+          '.hero-stack-card',
+          {
+            opacity: 0,
+            scale: 0.86,
+            duration: 0.7,
+            stagger: 0.12,
+          },
+          '-=0.9'
         )
         .from(
           '.floating-badge',
@@ -69,28 +90,46 @@ export default function HomePage() {
             stagger: 0.1,
             ease: 'back.out(1.7)',
           },
-          '-=0.6'
+          '-=0.5'
+        )
+        .from(
+          '.step-rise',
+          {
+            y: 28,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.08,
+          },
+          '-=0.2'
         );
 
-      // Parallax mouse interaction on desktop
       const handleMouseMove = (e: MouseEvent) => {
         if (!heroRef.current) return;
-        const { clientX, clientY } = e;
-        const xPos = (clientX / window.innerWidth - 0.5) * 20;
-        const yPos = (clientY / window.innerHeight - 0.5) * 20;
+        const xPos = (e.clientX / window.innerWidth - 0.5) * 20;
+        const yPos = (e.clientY / window.innerHeight - 0.5) * 20;
 
-        gsap.to('.hero-layer-bg', { x: -xPos * 0.5, y: -yPos * 0.5, duration: 1 });
-        gsap.to(heroCardRef.current, { x: xPos, y: yPos, duration: 1.2 });
+        gsap.to('.hero-layer-bg', { x: -xPos * 0.7, y: -yPos * 0.7, duration: 1.1, overwrite: 'auto' });
+        gsap.to(document.querySelectorAll('.orbit-path, .orbit-path-slow'), {
+          x: xPos * 0.4,
+          y: yPos * 0.35,
+          duration: 1.4,
+          overwrite: 'auto',
+        });
+        gsap.to(heroCardRef.current, {
+          x: xPos * 0.9,
+          y: yPos * 0.9,
+          rotateY: xPos * 0.35,
+          rotateX: -yPos * 0.2,
+          duration: 1.15,
+          overwrite: 'auto',
+        });
       };
 
       window.addEventListener('mousemove', handleMouseMove);
       return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const featuredCandidate = INITIAL_CANDIDATES[0]; // Elena Rostova
+    },
+    { scope: heroRef }
+  );
 
   return (
     <div ref={heroRef} className="space-y-28 md:space-y-36 pb-16">
@@ -100,18 +139,17 @@ export default function HomePage() {
           {/* Left Hero Column: Big Editorial Typography */}
           <div className="lg:col-span-7 space-y-8 z-10">
             {/* Tagline pill */}
-            <div className="hero-fade inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-violet-200 text-xs text-violet-700 shadow-sm">
+            <div className="hero-fade inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-panel border border-violet-200 dark:border-violet-400/30 text-xs text-violet-700 dark:text-violet-200 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
               <span className="font-mono tracking-wide uppercase font-semibold">
                 PROJECTMATCH
               </span>
-              <span className="text-ink-muted/60">•</span>
-              <span className="text-ink-muted">AI Team Intelligence Platform</span>
+              <span className="text-ink-muted">AI Team Intelligence</span>
             </div>
 
             {/* Editorial Headline */}
             <div className="space-y-3">
-              <p className="hero-fade text-sm font-semibold tracking-wide text-violet-600">
+              <p className="hero-fade text-sm font-semibold tracking-wide text-violet-600 dark:text-violet-300">
                 Welcome back, Dishaun
               </p>
               <h1
@@ -121,7 +159,7 @@ export default function HomePage() {
                 Build the team behind <br />
                 <span className="text-gradient-purple">the breakthrough.</span>
               </h1>
-              <p className="hero-fade text-lg md:text-xl text-ink-muted max-w-xl font-light leading-relaxed pt-2">
+              <p className="hero-fade text-lg md:text-xl text-ink/90 max-w-xl leading-relaxed pt-2">
                 AI-powered teammate discovery for hackathons, startups, research, and ambitious
                 projects. Evaluate Team Chemistry, and assemble high-velocity squads in seconds.
               </p>
@@ -150,112 +188,27 @@ export default function HomePage() {
             <div className="hero-fade grid grid-cols-3 gap-6 pt-6 border-t border-ink-soft/[0.08] max-w-lg">
               <div>
                 <p className="text-2xl font-bold font-mono text-ink tracking-tight">99.4%</p>
-                <p className="text-xs text-ink-muted">Match Accuracy</p>
+                <p className="text-xs text-ink/70 font-medium">Match Accuracy</p>
               </div>
               <div>
-                <p className="text-2xl font-bold font-mono text-cyan-600 tracking-tight">&lt; 3 min</p>
-                <p className="text-xs text-ink-muted">Squad Formation</p>
+                <p className="text-2xl font-bold font-mono text-cyan-600 dark:text-cyan-300 tracking-tight">&lt; 3 min</p>
+                <p className="text-xs text-ink/70 font-medium">Squad Formation</p>
               </div>
               <div>
-                <p className="text-2xl font-bold font-mono text-violet-600 tracking-tight">4-Person</p>
-                <p className="text-xs text-ink-muted">Optimal Velocity</p>
+                <p className="text-2xl font-bold font-mono text-violet-600 dark:text-violet-300 tracking-tight">4-Person</p>
+                <p className="text-xs text-ink/70 font-medium">Optimal Velocity</p>
               </div>
             </div>
           </div>
 
-          {/* Right Hero Column: Layered 3D Card Stack Preview */}
-          <div className="lg:col-span-5 relative flex justify-center">
-            {/* Ambient Background Glow */}
-            <div className="hero-layer-bg absolute -inset-6 bg-gradient-to-tr from-violet-600/20 via-cyan-500/10 to-transparent blur-2xl rounded-3xl pointer-events-none" />
-
-            {/* Floating Top Match Indicator */}
-            <div className="floating-badge absolute -top-4 left-4 z-30 px-3.5 py-1.5 rounded-full glass-panel border border-emerald-200 text-emerald-700 text-xs font-mono font-bold flex items-center gap-1.5 shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-              98% TEAM COMPATIBILITY
-            </div>
-
-            {/* Floating Bottom AI Strength Badge */}
-            <div className="floating-badge absolute -bottom-4 right-4 z-30 px-4 py-2 rounded-2xl glass-panel border border-cyan-200 text-xs text-cyan-700 shadow-xl backdrop-blur-xl flex items-center gap-2 max-w-[240px]">
-              <Cpu className="w-4 h-4 text-cyan-600 shrink-0" />
-              <span className="truncate">Autonomous Agents & PyTorch Expert</span>
-            </div>
-
-            {/* Main Interactive Hero Candidate Card */}
-            <div
-              ref={heroCardRef}
-              className="relative w-full max-w-[360px] aspect-[3/4.4] rounded-3xl overflow-hidden glass-card border border-white/20 shadow-2xl"
-            >
-              <Image
-                src={featuredCandidate.avatar}
-                alt={featuredCandidate.name}
-                fill
-                priority
-                className="object-cover object-center brightness-95 contrast-105"
-                sizes="(max-width: 768px) 100vw, 400px"
-              />
-
-              {/* Cinematic Vignette Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-surface-900 via-surface-900/60 to-transparent" />
-
-              {/* Card Header Content */}
-              <div className="absolute top-4 right-4 z-10">
-                <Badge variant="role" className="bg-violet-950/80 border-violet-400/40 text-xs py-1">
-                  {featuredCandidate.primaryRole}
-                </Badge>
-              </div>
-
-              {/* Card Lower Details */}
-              <div className="absolute bottom-0 inset-x-0 p-6 z-10 space-y-3">
-                <div className="flex items-baseline justify-between">
-                  <div>
-                    <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-                      {featuredCandidate.name}
-                      <CheckCircle2 className="w-5 h-5 text-cyan-400 inline" />
-                    </h3>
-                    <p className="text-xs text-zinc-300 font-medium line-clamp-1">
-                      {featuredCandidate.headline}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-3xl font-extrabold font-mono text-cyan-300">98</span>
-                    <span className="text-xs text-zinc-400 font-mono">%</span>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {featuredCandidate.skills.slice(0, 3).map((skill) => (
-                    <span
-                      key={skill.name}
-                      className="px-2 py-0.5 rounded-lg text-[11px] font-mono bg-white/10 text-zinc-200 border border-white/10"
-                    >
-                      {skill.name}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Simulated Swipe Action Bar */}
-                <div className="pt-3 grid grid-cols-2 gap-2">
-                  <Link href="/discover" className="block">
-                    <button className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-zinc-300 border border-white/10 transition-colors">
-                      PASS (←)
-                    </button>
-                  </Link>
-                  <Link href="/discover" className="block">
-                    <button className="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white shadow-lg shadow-violet-600/30 border border-violet-400/40 transition-colors">
-                      INVITE (→)
-                    </button>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+          <HeroCardStack candidates={INITIAL_CANDIDATES.slice(0, 3)} cardRef={heroCardRef} />
         </div>
       </section>
 
       {/* 2. HOW IT WORKS: Visual Flow Timeline */}
       <section className="space-y-12">
         <div className="space-y-4 max-w-2xl">
-          <Badge variant="outline" className="text-violet-700 border-violet-200 bg-violet-50">
+          <Badge variant="outline" className="text-violet-700 border-violet-200 bg-violet-50 dark:text-violet-200 dark:border-violet-400/30 dark:bg-violet-500/15">
             THE ARCHITECTURE
           </Badge>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-ink">
@@ -319,7 +272,7 @@ export default function HomePage() {
                 key={item.step}
                 variant="default"
                 hoverEffect
-                className="group border-ink-soft/[0.08] hover:border-violet-300/50 p-6 flex flex-col justify-between"
+                className="step-rise group border-ink-soft/[0.08] hover:border-violet-300/50 p-6 flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -345,7 +298,7 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <Badge variant="outline" className="text-cyan-700 border-cyan-200 bg-cyan-50">
+            <Badge variant="outline" className="text-cyan-700 border-cyan-200 bg-cyan-50 dark:text-cyan-200 dark:border-cyan-400/30 dark:bg-cyan-500/15">
               DETERMINISTIC WEIGHTING
             </Badge>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink">
@@ -366,13 +319,13 @@ export default function HomePage() {
               ].map((row) => (
                 <div
                   key={row.domain}
-                  className="flex items-center justify-between p-3 rounded-xl bg-white/60 border border-ink-soft/[0.06] text-xs font-mono"
+                  className="flex items-center justify-between p-3 rounded-xl bg-paper-50/60 border border-ink-soft/[0.06] text-xs font-mono"
                 >
                   <span className="font-bold text-ink">{row.domain}</span>
                   <div className="flex gap-3 text-ink-muted">
-                    <span>Skill: <strong className="text-cyan-700">{row.skill}</strong></span>
-                    <span>Avail: <strong className="text-violet-700">{row.avail}</strong></span>
-                    <span>Exp: <strong className="text-emerald-700">{row.exp}</strong></span>
+                    <span>Skill: <strong className="text-cyan-700 dark:text-cyan-300">{row.skill}</strong></span>
+                    <span>Avail: <strong className="text-violet-700 dark:text-violet-300">{row.avail}</strong></span>
+                    <span>Exp: <strong className="text-emerald-700 dark:text-emerald-300">{row.exp}</strong></span>
                   </div>
                 </div>
               ))}
@@ -383,7 +336,7 @@ export default function HomePage() {
             <GlassCard variant="elevated" className="border-cyan-200/60 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase text-ink-muted">Match Scoring Matrix</span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-200 dark:border-emerald-400/30">
                   REAL-TIME RANKED
                 </span>
               </div>
@@ -392,7 +345,7 @@ export default function HomePage() {
                 <div>
                   <div className="flex justify-between text-xs mb-1">
                     <span className="text-ink-muted">Capability Coverage</span>
-                    <span className="font-mono text-cyan-700">96/100</span>
+                    <span className="font-mono text-cyan-700 dark:text-cyan-300">96/100</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-ink-soft/[0.06] overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-cyan-500 to-violet-500 w-[96%]" />
@@ -402,7 +355,7 @@ export default function HomePage() {
                 <div>
                   <div className="flex justify-between text-xs mb-1">
                     <span className="text-ink-muted">Availability Commitment (35h/wk)</span>
-                    <span className="font-mono text-violet-700">100/100</span>
+                    <span className="font-mono text-violet-700 dark:text-violet-300">100/100</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-ink-soft/[0.06] overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 w-[100%]" />
@@ -412,7 +365,7 @@ export default function HomePage() {
                 <div>
                   <div className="flex justify-between text-xs mb-1">
                     <span className="text-ink-muted">Experience & Track Record</span>
-                    <span className="font-mono text-emerald-700">88/100</span>
+                    <span className="font-mono text-emerald-700 dark:text-emerald-300">88/100</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-ink-soft/[0.06] overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 w-[88%]" />
@@ -420,7 +373,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-violet-50 border border-violet-200 text-xs text-violet-800">
+              <div className="p-3 rounded-xl bg-violet-50 border border-violet-200 text-xs text-violet-800 dark:bg-violet-500/15 dark:border-violet-400/25 dark:text-violet-200">
                 💡 <strong>Squad Intelligence Insight:</strong> Candidate brings rare multimodal agent synthesis expertise with proven 1st place hackathon velocity.
               </div>
             </GlassCard>
@@ -432,7 +385,7 @@ export default function HomePage() {
       <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <GlassCard variant="glow" className="space-y-6 p-8">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-violet-100 border border-violet-200 text-violet-600">
+            <div className="p-2.5 rounded-xl bg-violet-100 border border-violet-200 text-violet-600 dark:bg-violet-500/20 dark:border-violet-400/30 dark:text-violet-200">
               <Users className="w-5 h-5" />
             </div>
             <div>
@@ -451,7 +404,7 @@ export default function HomePage() {
                   <Image src={m.avatar} alt={m.name} fill className="object-cover" />
                 </div>
                 <p className="text-[10px] text-ink-muted font-medium truncate">{m.name.split(' ')[0]}</p>
-                <span className="text-[9px] font-mono text-violet-600 block">{m.primaryRole}</span>
+                <span className="text-[9px] font-mono text-violet-600 dark:text-violet-300 block">{m.primaryRole}</span>
               </div>
             ))}
           </div>
@@ -459,7 +412,7 @@ export default function HomePage() {
 
         <GlassCard variant="glow" className="space-y-6 p-8 border-cyan-200/60">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-cyan-100 border border-cyan-200 text-cyan-600">
+            <div className="p-2.5 rounded-xl bg-cyan-100 border border-cyan-200 text-cyan-600 dark:bg-cyan-500/20 dark:border-cyan-400/30 dark:text-cyan-200">
               <Flame className="w-5 h-5" />
             </div>
             <div>
@@ -471,8 +424,8 @@ export default function HomePage() {
             When all 4 invitations are accepted, the squad launches into Active mode. Confetti
             celebration triggers, chat room is spawned, and the team starts building.
           </p>
-          <div className="p-4 rounded-xl bg-white/70 border border-ink-soft/10 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-700">
+          <div className="p-4 rounded-xl bg-paper-50/70 border border-ink-soft/10 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-300">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>SQUAD LAUNCHED • ALL 4 SLOTS LOCKED</span>
             </div>
@@ -490,7 +443,7 @@ export default function HomePage() {
             YOUR DREAM TEAM <br />
             <span className="text-gradient-purple">IS ONE SWIPE AWAY.</span>
           </h2>
-          <p className="text-ink-muted text-base md:text-lg max-w-xl mx-auto font-light">
+          <p className="text-ink-muted text-base md:text-lg max-w-xl mx-auto leading-relaxed">
             Stop building solo or guessing teammates. Assemble your high-performance squad right now.
           </p>
         </div>

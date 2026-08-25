@@ -27,10 +27,10 @@ export default function UserProfilePage() {
     <div className="max-w-4xl mx-auto space-y-8 pb-16">
       {/* Profile Banner & Identity Header */}
       <div className="relative rounded-3xl overflow-hidden glass-card border border-ink-soft/10">
-        <div className="h-48 sm:h-56 bg-gradient-to-r from-violet-100 via-paper-200 to-cyan-50 relative">
+        <div className="h-48 sm:h-56 bg-gradient-to-r from-violet-100 via-paper-200 to-cyan-50 dark:from-violet-950/80 dark:via-surface-700 dark:to-cyan-950/60 relative">
           <div className="absolute inset-0 noise-bg opacity-50" />
           <div className="absolute top-4 right-4 z-10">
-            <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/90 text-violet-700 border border-violet-200">
+            <span className="chip-on-photo px-3 py-1 rounded-full text-xs font-mono font-bold">
               BUILDER PROFILE
             </span>
           </div>
@@ -39,7 +39,7 @@ export default function UserProfilePage() {
         <div className="p-6 sm:p-8 pt-0 relative z-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 -mt-16 sm:-mt-20 border-b border-ink-soft/[0.08] pb-6">
             <div className="flex items-end gap-5">
-              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border-4 border-white shadow-xl bg-paper-300 shrink-0">
+              <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border-4 border-paper-50 shadow-xl bg-paper-300 shrink-0">
                 <Image
                   src={currentUser.avatar}
                   alt={currentUser.name}
@@ -71,7 +71,7 @@ export default function UserProfilePage() {
             <h3 className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
               About & Philosophy
             </h3>
-            <p className="text-sm text-ink-muted leading-relaxed font-light">{currentUser.bio}</p>
+            <p className="text-sm text-ink-muted leading-relaxed">{currentUser.bio}</p>
           </div>
 
           {/* Social Links */}

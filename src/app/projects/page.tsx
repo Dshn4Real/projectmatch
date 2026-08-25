@@ -6,7 +6,8 @@ import { useStore } from '@/components/app/StoreProvider';
 import { GlassCard } from '@/components/app/GlassCard';
 import { Badge } from '@/components/app/Badge';
 import { Button } from '@/components/app/Button';
-import { Plus, ArrowRight, Sparkles, FolderKanban, Users } from 'lucide-react';
+import { PageHeader } from '@/components/app/PageHeader';
+import { Plus, ArrowRight, Users } from 'lucide-react';
 
 export default function ProjectsOverviewPage() {
   const { projects, activeProject, setActiveProject, squads } = useStore();
@@ -14,26 +15,18 @@ export default function ProjectsOverviewPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ink-soft/[0.08] pb-6">
-        <div>
-          <Badge variant="outline" className="text-violet-700 border-violet-200 bg-violet-50">
-            INITIATIVES & SPRINT SPECS
-          </Badge>
-          <h1 className="text-3xl font-extrabold text-ink tracking-tight pt-1">
-            Projects & Requirements
-          </h1>
-          <p className="text-sm text-ink-muted">
-            Define requirements across Hackathon, Startup, Research, and Open Source domains.
-          </p>
-        </div>
-
+      <PageHeader
+        eyebrow="PROJECTS"
+        title="Requirements"
+        description="Define stack, hours, and domain so matching can rank the right builders."
+      >
         <Link href="/projects/new">
           <Button variant="glow" size="md" className="gap-2">
             <Plus className="w-4 h-4" />
-            <span>Create New Project</span>
+            <span>Create project</span>
           </Button>
         </Link>
-      </div>
+      </PageHeader>
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

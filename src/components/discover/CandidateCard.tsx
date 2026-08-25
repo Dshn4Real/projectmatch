@@ -43,7 +43,7 @@ export function CandidateCard({
   return (
     <div
       style={style}
-      className="relative w-full h-full rounded-[2rem] overflow-hidden bg-white border border-ink-soft/10 shadow-[0_30px_70px_-24px_rgba(30,27,75,0.28)] select-none flex flex-col"
+      className="relative w-full h-full rounded-[2rem] overflow-hidden bg-paper-50 border border-ink-soft/10 shadow-[0_30px_70px_-24px_rgba(30,27,75,0.28)] select-none flex flex-col"
     >
       {/* Background Interactive Lighting */}
       {isFront && dragX && (
@@ -74,16 +74,13 @@ export function CandidateCard({
 
         {/* Top Header: Role & Prominent Match Score */}
         <div className="absolute top-4 inset-x-4 flex items-center justify-between z-20 pointer-events-none">
-          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/90 backdrop-blur-md border border-violet-200 text-violet-700 shadow-sm">
+          <span className="chip-on-photo px-3 py-1 rounded-full text-xs font-mono font-bold shadow-sm">
             {candidate.primaryRole}
           </span>
 
-          {/* Match Score — large, indigo/violet treatment with subtle glow */}
-          <div className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-xl border border-violet-200 shadow-[0_0_22px_rgba(124,58,237,0.25)]">
-            <Sparkles className="w-3.5 h-3.5 text-violet-600" />
-            <span className="text-base font-extrabold font-mono text-gradient-purple">
-              {matchScore}%
-            </span>
+          <div className="chip-on-photo flex items-center gap-1.5 px-3.5 py-1.5 rounded-full shadow-[0_0_22px_rgba(124,58,237,0.25)]">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span className="text-base font-extrabold font-mono">{matchScore}%</span>
           </div>
         </div>
 
@@ -102,14 +99,14 @@ export function CandidateCard({
       </div>
 
       {/* Lower ~32% Clean Information Area — minimal, premium white glass */}
-      <div className="p-5 sm:p-6 z-10 space-y-3 bg-white">
+      <div className="p-5 sm:p-6 z-10 space-y-3 bg-paper-50">
         <div className="flex items-baseline justify-between gap-2">
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight flex items-center gap-2">
               {candidate.name}
               <CheckCircle2 className="w-5 h-5 text-cyan-600 inline" />
             </h2>
-            <p className="text-xs sm:text-sm text-ink-muted font-medium line-clamp-1 pt-0.5">
+            <p className="text-xs sm:text-sm text-ink-muted font-normal line-clamp-1 pt-0.5">
               {candidate.headline}
             </p>
           </div>
