@@ -1,0 +1,867 @@
+{
+  "info": {
+    "name": "ProjectMatch API QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Phase 2 API QA against http://localhost:3000"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }],
+  "item": [
+    {
+      "name": "1 Match",
+      "item": [
+        {
+          "name": "POST match Hackathon valid",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/match",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"proj-qa-hack\",\n  \"title\": \"NeuroFlow Hackathon\",\n  \"domain\": \"Hackathon\",\n  \"description\": \"AI swarm workspace sprint\",\n  \"requiredSkills\": [\"React\", \"TypeScript\", \"PyTorch\"],\n  \"requiredAvailabilityHrs\": 30,\n  \"minExperienceYears\": 3,\n  \"minPastProjects\": 5,\n  \"preferredInterests\": [\"Autonomous Agents\", \"Open Source\"],\n  \"requiredCertifications\": []\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('success true and data array', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data).to.be.an('array');",
+                "  pm.expect(json.count).to.eql(json.data.length);",
+                "});",
+                "pm.test('sorted overallScore descending and 30-99', function () {",
+                "  const scores = json.data.map(c => c.matchBreakdown.overallScore);",
+                "  for (let i = 1; i < scores.length; i++) {",
+                "    pm.expect(scores[i-1]).to.be.at.least(scores[i]);",
+                "  }",
+                "  scores.forEach(s => {",
+                "    pm.expect(s).to.be.at.least(30);",
+                "    pm.expect(s).to.be.at.most(99);",
+                "  });",
+                "});"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST match Startup valid",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/match",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"proj-qa-start\",\n  \"title\": \"OmniVoxel Startup\",\n  \"domain\": \"Startup\",\n  \"description\": \"Spatial engine\",\n  \"requiredSkills\": [\"React\", \"Go\", \"Kubernetes\"],\n  \"requiredAvailabilityHrs\": 35,\n  \"minExperienceYears\": 4,\n  \"minPastProjects\": 8,\n  \"preferredInterests\": [\"Distributed Systems\"],\n  \"requiredCertifications\": []\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('success schema', function () { pm.expect(json.success).to.eql(true); pm.expect(json.data).to.be.an('array'); });",
+                "pm.test('scores sorted 30-99', function () {",
+                "  const scores = json.data.map(c => c.matchBreakdown.overallScore);",
+                "  for (let i = 1; i < scores.length; i++) pm.expect(scores[i-1]).to.be.at.least(scores[i]);",
+                "  scores.forEach(s => { pm.expect(s).to.be.within(30, 99); });",
+                "});"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST match Research valid",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/match",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"proj-qa-research\",\n  \"title\": \"ZeroShield Research\",\n  \"domain\": \"Research\",\n  \"description\": \"ZK protocol\",\n  \"requiredSkills\": [\"Rust & C++\", \"Cryptographic Protocols\"],\n  \"requiredAvailabilityHrs\": 25,\n  \"minExperienceYears\": 5,\n  \"minPastProjects\": 6,\n  \"preferredInterests\": [\"Zero-Knowledge Proofs\"],\n  \"requiredCertifications\": [\"CISSP\"]\n}"
+            }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('success schema', function () { pm.expect(json.success).to.eql(true); pm.expect(json.data).to.be.an('array'); });",
+                "pm.test('scores sorted 30-99', function () {",
+                "  const scores = json.data.map(c => c.matchBreakdown.overallScore);",
+                "  for (let i = 1; i < scores.length; i++) pm.expect(scores[i-1]).to.be.at.least(scores[i]);",
+                "  scores.forEach(s => { pm.expect(s).to.be.within(30, 99); });",
+                "});"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST match invalid payload",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/match",
+            "body": { "mode": "raw", "raw": "{}" }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 400', function () { pm.response.to.have.status(400); });",
+                "const json = pm.response.json();",
+                "pm.test('success false', function () { pm.expect(json.success).to.eql(false); pm.expect(json.error).to.be.a('string'); });"
+              ]
+            }
+          }]
+        }
+      ]
+    },
+    {
+      "name": "2 Squad Create",
+      "item": [
+        {
+          "name": "POST create valid 4-member",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('squad created with 4 unique members', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data.memberIds.length).to.eql(4);",
+                "  pm.expect(new Set(json.data.memberIds).size).to.eql(4);",
+                "  pm.expect(['pending','active']).to.include(json.data.status);",
+                "});",
+                "if (json.data && json.data.id) pm.collectionVariables.set('createdSquadId', json.data.id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/create",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"proj-1\",\n  \"memberIds\": [\"user-self\", \"cand-1\", \"cand-2\", \"cand-4\"],\n  \"customName\": \"QA Four\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST create duplicate members",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 400 for duplicate IDs', function () { pm.response.to.have.status(400); });",
+                "const json = pm.response.json();",
+                "pm.test('error mentions duplicate', function () {",
+                "  pm.expect(json.success).to.eql(false);",
+                "  pm.expect(String(json.error).toLowerCase()).to.match(/duplicate/);",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/create",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"proj-1\",\n  \"memberIds\": [\"user-self\", \"cand-1\", \"cand-1\", \"cand-2\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "POST create more than 4 members",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 400 for >4 members', function () { pm.response.to.have.status(400); });",
+                "const json = pm.response.json();",
+                "pm.test('error mentions maximum', function () {",
+                "  pm.expect(json.success).to.eql(false);",
+                "  pm.expect(String(json.error).toLowerCase()).to.match(/4|maximum|exceed/);",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/create",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"proj-1\",\n  \"memberIds\": [\"user-self\", \"cand-1\", \"cand-2\", \"cand-3\", \"cand-4\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "POST create invalid candidate ID",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 400 or 404 for invalid candidate', function () {",
+                "  pm.expect([400, 404]).to.include(pm.response.code);",
+                "});",
+                "const json = pm.response.json();",
+                "pm.test('success false', function () { pm.expect(json.success).to.eql(false); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/create",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"proj-1\",\n  \"memberIds\": [\"user-self\", \"cand-1\", \"does-not-exist\"]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Squad Invite",
+      "item": [
+        {
+          "name": "POST create invite squad",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "if (json.data && json.data.id) pm.collectionVariables.set('inviteSquadId', json.data.id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/create",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"proj-1\",\n  \"memberIds\": [\"user-self\"],\n  \"customName\": \"Invite Pipeline\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST invite valid",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('pending invitation', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data.status).to.eql('pending');",
+                "  pm.expect(json.data.candidateId).to.eql('cand-5');",
+                "});",
+                "if (json.data && json.data.id) pm.collectionVariables.set('invitationId', json.data.id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{inviteSquadId}}\",\n  \"candidateId\": \"cand-5\",\n  \"roleOffered\": \"Backend\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST invite duplicate",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "const json = pm.response.json();",
+                "pm.test('duplicate invite handled', function () {",
+                "  pm.expect([200, 400]).to.include(pm.response.code);",
+                "  if (pm.response.code === 200) {",
+                "    pm.expect(json.data.status).to.eql('pending');",
+                "  } else {",
+                "    pm.expect(json.success).to.eql(false);",
+                "  }",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{inviteSquadId}}\",\n  \"candidateId\": \"cand-5\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST invite invalid candidate",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 404', function () { pm.response.to.have.status(404); });",
+                "const json = pm.response.json();",
+                "pm.test('success false', function () { pm.expect(json.success).to.eql(false); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{inviteSquadId}}\",\n  \"candidateId\": \"ghost-candidate\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Invite Respond",
+      "item": [
+        {
+          "name": "POST create respond squad",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "if (json.data && json.data.id) pm.collectionVariables.set('respondSquadId', json.data.id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/create",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"proj-1\",\n  \"memberIds\": [\"user-self\"],\n  \"customName\": \"Respond Pipeline\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST invite cand-7 for accept",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "if (json.data && json.data.id) pm.collectionVariables.set('acceptInvitationId', json.data.id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{respondSquadId}}\",\n  \"candidateId\": \"cand-7\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST invite cand-8 for decline",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "if (json.data && json.data.id) pm.collectionVariables.set('declineInvitationId', json.data.id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{respondSquadId}}\",\n  \"candidateId\": \"cand-8\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST respond accept",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('invitation accepted and member added', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data.invitation.status).to.eql('accepted');",
+                "  pm.expect(json.data.squad.memberIds).to.include('cand-7');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite/respond",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invitationId\": \"{{acceptInvitationId}}\",\n  \"response\": \"accepted\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST respond decline",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('invitation declined and member not added', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data.invitation.status).to.eql('declined');",
+                "  pm.expect(json.data.squad.memberIds).to.not.include('cand-8');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite/respond",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invitationId\": \"{{declineInvitationId}}\",\n  \"response\": \"declined\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST respond invalid invitation",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 404', function () { pm.response.to.have.status(404); });",
+                "const json = pm.response.json();",
+                "pm.test('success false', function () { pm.expect(json.success).to.eql(false); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite/respond",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invitationId\": \"inv-does-not-exist\",\n  \"response\": \"accepted\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST respond invalid state transition",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 400 already resolved', function () { pm.response.to.have.status(400); });",
+                "const json = pm.response.json();",
+                "pm.test('success false', function () { pm.expect(json.success).to.eql(false); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/invite/respond",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"invitationId\": \"{{acceptInvitationId}}\",\n  \"response\": \"declined\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Squad Synergy",
+      "item": [
+        {
+          "name": "POST synergy valid squad",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('deterministic metrics and AI fields', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  const d = json.data;",
+                "  ['skillCoverage','roleDiversity','availabilityCoverage','experienceBalance','readiness','synergyBaseScore'].forEach(k => {",
+                "    pm.expect(d[k]).to.be.a('number');",
+                "    pm.expect(d[k]).to.be.within(0, 100);",
+                "  });",
+                "  pm.expect(d.synergySummary).to.be.a('string').and.to.have.length.above(0);",
+                "  pm.expect(d.keyStrengths).to.be.an('array');",
+                "  pm.expect(d.recommendation).to.be.a('string');",
+                "  pm.expect(['gemini','deterministic-fallback']).to.include(d.aiSource);",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/synergy",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberIds\": [\"user-self\", \"cand-1\", \"cand-2\", \"cand-4\"],\n  \"projectId\": \"proj-1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST synergy incomplete squad",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('incomplete still returns metrics', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data.readiness).to.be.a('number');",
+                "  pm.expect(json.data.recommendation).to.be.a('string');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/synergy",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberIds\": [\"user-self\"],\n  \"projectId\": \"proj-1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST synergy invalid IDs",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200 or 400 for invalid IDs', function () {",
+                "  pm.expect([200, 400]).to.include(pm.response.code);",
+                "});",
+                "const json = pm.response.json();",
+                "pm.test('does not invent members', function () {",
+                "  if (pm.response.code === 200) {",
+                "    pm.expect(json.data.readiness).to.be.a('number');",
+                "  } else {",
+                "    pm.expect(json.success).to.eql(false);",
+                "  }",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/squad/synergy",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberIds\": [\"not-a-person\"],\n  \"projectId\": \"missing-project\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Notifications",
+      "item": [
+        {
+          "name": "GET notifications",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('schema', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data).to.be.an('array');",
+                "  if (json.data.length) {",
+                "    const n = json.data[0];",
+                "    ['id','userId','type','title','body','read','createdAt'].forEach(k => pm.expect(n).to.have.property(k));",
+                "  }",
+                "});"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications" }
+        },
+        {
+          "name": "POST notifications mark all",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('success true', function () { pm.expect(json.success).to.eql(true); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/notifications",
+            "body": { "mode": "raw", "raw": "{ \"markAll\": true }" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 Chat",
+      "item": [
+        {
+          "name": "GET messages missing squadId",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 400', function () { pm.response.to.have.status(400); });"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/chat/messages" }
+        },
+        {
+          "name": "GET messages valid squad",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('messages array', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data).to.be.an('array');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/chat/messages?squadId=squad-neuroflow"
+          }
+        },
+        {
+          "name": "GET messages invalid squad",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 404', function () { pm.response.to.have.status(404); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/chat/messages?squadId=squad-missing"
+          }
+        },
+        {
+          "name": "POST message valid",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('persisted message schema', function () {",
+                "  pm.expect(json.success).to.eql(true);",
+                "  pm.expect(json.data.message).to.eql('Ship the MVP tonight.');",
+                "  pm.expect(json.data.squadId).to.eql(pm.collectionVariables.get('createdSquadId'));",
+                "  pm.expect(json.data.id).to.be.a('string');",
+                "});",
+                "if (json.data && json.data.id) pm.collectionVariables.set('postedMessageId', json.data.id);"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/chat/messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{createdSquadId}}\",\n  \"senderId\": \"user-self\",\n  \"message\": \"Ship the MVP tonight.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET messages persistence check",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+                "const json = pm.response.json();",
+                "pm.test('posted message persisted', function () {",
+                "  const found = json.data.find(m => m.message === 'Ship the MVP tonight.');",
+                "  pm.expect(found).to.exist;",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/chat/messages?squadId={{createdSquadId}}"
+          }
+        },
+        {
+          "name": "POST message empty",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 400', function () { pm.response.to.have.status(400); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/chat/messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{createdSquadId}}\",\n  \"senderId\": \"user-self\",\n  \"message\": \"   \"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST message oversized",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 400', function () { pm.response.to.have.status(400); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/chat/messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{createdSquadId}}\",\n  \"senderId\": \"user-self\",\n  \"message\": \"{{oversized}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST message invalid squad",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 404', function () { pm.response.to.have.status(404); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/chat/messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"squad-missing\",\n  \"senderId\": \"user-self\",\n  \"message\": \"hello\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST message unauthorized sender",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('status 403', function () { pm.response.to.have.status(403); });",
+                "const json = pm.response.json();",
+                "pm.test('success false', function () { pm.expect(json.success).to.eql(false); });"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/chat/messages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"squadId\": \"{{createdSquadId}}\",\n  \"senderId\": \"cand-12\",\n  \"message\": \"I should not be allowed to post.\"\n}"
+            }
+          }
+        }
+      ],
+      "event": [{
+        "listen": "prerequest",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "if (!pm.variables.get('oversized')) {",
+            "  pm.variables.set('oversized', Array(2001).fill('x').join(''));",
+            "}"
+          ]
+        }
+      }]
+    }
+  ]
+}

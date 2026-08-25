@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Premium light AI-editorial palette */
+    --background: #f7f7fb;
+    --background-secondary: #eef0f8;
+    --foreground: #111827;
+
+    --card: rgba(255, 255, 255, 0.75);
+    --card-foreground: #111827;
+
+    --popover: #ffffff;
+    --popover-foreground: #111827;
+
+    --primary: #1e1b4b;
+    --primary-foreground: #ffffff;
+    --primary-glow: rgba(124, 58, 237, 0.28);
+
+    --secondary: #eef0f8;
+    --secondary-foreground: #1e1b4b;
+
+    --muted: #eef0f8;
+    --muted-foreground: #6b7280;
+
+    --accent: #7c3aed;
+    --accent-foreground: #ffffff;
+    --accent-cyan: #06b6d4;
+
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+
+    --border: rgba(30, 27, 75, 0.09);
+    --input: rgba(30, 27, 75, 0.14);
+    --ring: #7c3aed;
+
+    --radius: 0.875rem;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f7fb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 27, 75, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.35);
+}
+
+/* Glassmorphism helpers — premium white glass, not dark panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(30, 27, 75, 0.08);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.62) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(30, 27, 75, 0.08);
+  box-shadow: 0 24px 60px -24px rgba(30, 27, 75, 0.18);
+}
+
+.glass-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(124, 58, 237, 0.28);
+  box-shadow: 0 20px 44px -12px rgba(124, 58, 237, 0.16);
+  transform: translateY(-2px);
+}
+
+/* Reserved for image-heavy surfaces (candidate portraits, banners) where a
+   dark-to-transparent vignette is needed so white overlay text stays
+   legible regardless of overall theme. */
+.ink-vignette {
+  background: linear-gradient(to top, rgba(11, 12, 22, 0.92) 0%, rgba(11, 12, 22, 0.45) 55%, transparent 100%);
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #1e1b4b 20%, #7c3aed 65%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  background: linear-gradient(135deg, #1e1b4b 15%, #06b6d4 70%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.radial-mask-top {
+  mask-image: radial-gradient(ellipse at center top, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center top, black 40%, transparent 80%);
+}
+
+.noise-bg {
+  background-image: radial-gradient(rgba(30, 27, 75, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
