@@ -6,7 +6,6 @@ import {
   Squad,
   SquadInvitation,
 } from '@/types';
-import { INITIAL_CANDIDATES, INITIAL_PROJECT, DEMO_PROJECTS } from './mockData';
 
 export const CURRENT_USER: CandidateProfile = {
   id: 'user-self',

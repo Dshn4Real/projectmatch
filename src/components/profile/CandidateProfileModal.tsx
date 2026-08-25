@@ -78,10 +78,14 @@ export function CandidateProfileModal({
             exit={{ opacity: 0 }}
             onClick={onClose}
             className="fixed inset-0 bg-ink-soft/25 backdrop-blur-md z-40 cursor-pointer"
+            aria-hidden="true"
           />
 
           {/* Modal Container — premium white glass profile sheet */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="candidate-profile-title"
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 20 }}
@@ -132,7 +136,7 @@ export function CandidateProfileModal({
               {/* Name, Role & Socials */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ink-soft/[0.08] pb-5">
                 <div>
-                  <h2 className="text-2xl font-bold text-ink flex items-center gap-2">
+                  <h2 id="candidate-profile-title" className="text-2xl font-bold text-ink flex items-center gap-2">
                     {candidate.name}
                     <CheckCircle2 className="w-5 h-5 text-cyan-600 inline" />
                   </h2>

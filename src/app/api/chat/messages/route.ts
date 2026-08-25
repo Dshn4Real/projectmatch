@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { squadId, senderId = 'user-self', message } = body;
 
-    if (!squadId || !message || typeof message !== 'string') {
+    if (!squadId || typeof squadId !== 'string' || !message || typeof message !== 'string') {
       return NextResponse.json(
         { success: false, error: 'squadId and message are required' },
         { status: 400 }
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!squad.memberIds.includes(senderId)) {
+    if (typeof senderId !== 'string' || !squad.memberIds.includes(senderId)) {
       return NextResponse.json(
         { success: false, error: 'Sender does not belong to this squad' },
         { status: 403 }

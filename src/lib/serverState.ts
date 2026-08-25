@@ -6,7 +6,7 @@ import {
   Squad,
   SquadInvitation,
 } from '@/types';
-import { INITIAL_CANDIDATES, INITIAL_PROJECT, DEMO_PROJECTS } from './mockData';
+import { INITIAL_CANDIDATES, DEMO_PROJECTS } from './mockData';
 import {
   CURRENT_USER,
   INITIAL_INVITATIONS,

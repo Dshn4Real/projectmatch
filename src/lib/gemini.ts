@@ -14,7 +14,7 @@ export async function generateSquadAISynergy(
   const apiKey = process.env.GEMINI_API_KEY;
 
   // Fallback template builder
-  const buildFallback = (reason?: string): AISynergyResult => {
+  const buildFallback = (_reason?: string): AISynergyResult => {
     const roles = members.map((m) => m.primaryRole);
     const uniqueRoles = Array.from(new Set(roles));
     const projectTitle = project?.title || 'Selected Initiative';
@@ -87,11 +87,13 @@ Do NOT include markdown backticks or any other text. Output only pure JSON.
 `;
 
     // Try Gemini API endpoint with abort signal
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+    // Keep the API key in a header (not the URL) so it is not written to request logs.
+    const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
       },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],

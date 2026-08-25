@@ -25,7 +25,10 @@ export function SquadFinalizeModal({
   const router = useRouter();
 
   useEffect(() => {
-    if (isOpen) {
+    if (!isOpen) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
       // Trigger canvas-confetti fireworks
       const count = 200;
       const defaults = { origin: { y: 0.7 } };
@@ -43,7 +46,6 @@ export function SquadFinalizeModal({
       fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
       fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
       fire(0.1, { spread: 120, startVelocity: 45 });
-    }
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -61,6 +63,9 @@ export function SquadFinalizeModal({
 
         {/* Celebration Card */}
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="squad-finalize-title"
           initial={{ opacity: 0, scale: 0.85, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.85, y: 30 }}
@@ -74,7 +79,7 @@ export function SquadFinalizeModal({
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+            <h2 id="squad-finalize-title" className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
               {squad.customName || 'NeuroFlow Vanguard'}
             </h2>
             <p className="text-sm text-ink-muted max-w-md mx-auto">

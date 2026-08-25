@@ -9,11 +9,15 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { memberIds = [], projectId } = body;
 
-    const members: CandidateProfile[] = (memberIds as string[])
+    const safeMemberIds = Array.isArray(memberIds)
+      ? memberIds.filter((id): id is string => typeof id === 'string')
+      : [];
+
+    const members: CandidateProfile[] = safeMemberIds
       .map((id) => serverState.getCandidateById(id))
       .filter((c): c is CandidateProfile => !!c);
 
-    const project = projectId ? serverState.getProjectById(projectId) : null;
+    const project = typeof projectId === 'string' ? serverState.getProjectById(projectId) : null;
 
     // 1. Calculate deterministic metrics
     const deterministicAnalysis = analyzeSquadSynergy(members, project);

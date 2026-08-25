@@ -7,7 +7,7 @@ import { ProjectDomain, ProjectRequirement } from '@/types';
 import { GlassCard } from '@/components/app/GlassCard';
 import { Badge } from '@/components/app/Badge';
 import { Button } from '@/components/app/Button';
-import { Sparkles, ArrowRight, Plus, X, Cpu, Zap } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 
 export default function NewProjectPage() {
   const router = useRouter();
@@ -110,6 +110,7 @@ export default function NewProjectPage() {
                   <button
                     key={d}
                     type="button"
+                    aria-pressed={domain === d}
                     onClick={() => setDomain(d)}
                     className={`p-3.5 rounded-2xl border text-xs font-mono font-bold transition-all ${
                       domain === d
@@ -127,10 +128,11 @@ export default function NewProjectPage() {
           {/* Title & Description */}
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-mono uppercase tracking-wider text-ink-muted font-bold block">
+              <label htmlFor="project-title" className="text-xs font-mono uppercase tracking-wider text-ink-muted font-bold block">
                 2. Project Title
               </label>
               <input
+                id="project-title"
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -141,10 +143,11 @@ export default function NewProjectPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-mono uppercase tracking-wider text-ink-muted font-bold block">
+              <label htmlFor="project-description" className="text-xs font-mono uppercase tracking-wider text-ink-muted font-bold block">
                 3. Technical Vision & Description
               </label>
               <textarea
+                id="project-description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={4}
@@ -162,10 +165,12 @@ export default function NewProjectPage() {
             </label>
             <div className="flex gap-2">
               <input
+                id="skill-input"
                 type="text"
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={handleAddSkill}
+                aria-label="Add required skill"
                 placeholder="Type skill & press enter (e.g. PyTorch, Rust, Go)..."
                 className="flex-1 bg-white border border-ink-soft/10 rounded-2xl px-4 py-2.5 text-xs text-ink placeholder:text-ink-muted/50 focus:outline-none focus:border-violet-400"
               />
@@ -184,6 +189,7 @@ export default function NewProjectPage() {
                   <button
                     type="button"
                     onClick={() => handleRemoveSkill(sk)}
+                    aria-label={`Remove skill ${sk}`}
                     className="hover:text-rose-500 transition-colors"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -201,12 +207,14 @@ export default function NewProjectPage() {
                 <span className="text-cyan-700 font-bold">{availabilityHrs} hrs / week</span>
               </div>
               <input
+                id="availability-hrs"
                 type="range"
                 min={10}
                 max={50}
                 step={5}
                 value={availabilityHrs}
                 onChange={(e) => setAvailabilityHrs(Number(e.target.value))}
+                aria-label="Required availability hours per week"
                 className="w-full accent-violet-500"
               />
             </div>
@@ -217,12 +225,14 @@ export default function NewProjectPage() {
                 <span className="text-emerald-700 font-bold">{minExp}+ Years</span>
               </div>
               <input
+                id="min-experience"
                 type="range"
                 min={1}
                 max={10}
                 step={1}
                 value={minExp}
                 onChange={(e) => setMinExp(Number(e.target.value))}
+                aria-label="Minimum years of experience"
                 className="w-full accent-cyan-500"
               />
             </div>
@@ -235,10 +245,12 @@ export default function NewProjectPage() {
             </label>
             <div className="flex gap-2">
               <input
+                id="interest-input"
                 type="text"
                 value={interestInput}
                 onChange={(e) => setInterestInput(e.target.value)}
                 onKeyDown={handleAddInterest}
+                aria-label="Add preferred interest"
                 placeholder="e.g. Autonomous Agents, Open Source..."
                 className="flex-1 bg-white border border-ink-soft/10 rounded-2xl px-4 py-2.5 text-xs text-ink placeholder:text-ink-muted/50 focus:outline-none focus:border-violet-400"
               />
@@ -257,6 +269,7 @@ export default function NewProjectPage() {
                   <button
                     type="button"
                     onClick={() => handleRemoveInterest(intr)}
+                    aria-label={`Remove interest ${intr}`}
                     className="hover:text-rose-500 transition-colors"
                   >
                     <X className="w-3.5 h-3.5" />

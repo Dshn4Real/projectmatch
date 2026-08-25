@@ -1,61 +1,109 @@
 # ProjectMatch
 
-ProjectMatch is an AI-powered platform that helps builders find the right teammates for hackathons and side projects. Instead of scrolling static profile lists, users swipe through AI-ranked candidates, assemble a squad, get an AI-generated synergy read on how well the team fits together, and chat with their new team — all in one streamlined flow.
+ProjectMatch is an AI-powered team formation platform for hackathons, startups, research, and open-source work. Builders swipe through AI-ranked candidates, assemble a balanced squad, get a synergy read on the team, and start collaborating in one flow.
 
-## 1. Overview
+## Problem Statement
 
-Finding the right team is often harder than building the product. ProjectMatch turns team formation into a fast, engaging experience:
+Hackathon participants struggle to find balanced teams with complementary skills. People default to friends, random Discord pings, or scrolling static profile lists. That produces duplicate roles, missing stack coverage, and last-minute chaos — the team-formation problem is often harder than the product itself.
 
-- Candidates are ranked by an AI matching engine based on skills, interests, and project needs.
-- Discovery happens through a familiar Tinder-style swipe interface.
-- Once a squad is formed, Gemini analyzes the group's combined skills and working styles to produce a synergy score and insights.
-- Teams can coordinate immediately through built-in chat.
+## Chosen Vertical
 
-## 2. Features
+**AI Productivity / Collaboration Assistant**
 
-- **AI Matching** — A scoring engine (`src/lib/matchEngine.ts`) ranks candidates against a project's requirements so the strongest-fit teammates surface first.
-- **Tinder-Style Discovery** — Swipe left/right through candidate cards (`src/components/discover/SwipeCardDeck.tsx`) with animated feedback for quick, intuitive decisions.
-- **Candidate Profiles** — Detailed profile modals (`src/components/profile/CandidateProfileModal.tsx`) showcase skills, experience, and fit before you commit to a match.
-- **Squad Formation** — Invite matched candidates, track responses, and finalize a team through a guided squad flow (`src/lib/squadEngine.ts`, `src/app/squads`).
-- **Gemini Synergy** — Once a squad is assembled, a Gemini-powered layer (`src/lib/gemini.ts`, `src/app/api/squad/synergy`) evaluates team composition and returns a synergy score with actionable insights.
-- **Team Chat** — Matched squads can communicate directly in-app (`src/app/messages`, `src/app/api/chat/messages`) to coordinate before and during the project.
+ProjectMatch is a collaboration assistant: it ranks teammates, explains fit, and helps a squad go from idea to an execution-ready unit.
 
-## 3. Architecture
+## Solution Approach
 
-**Frontend**
-- [Next.js](https://nextjs.org/) (App Router) — routing, pages, and API routes
-- [React](https://react.dev/) — component model and state
-- [Tailwind CSS](https://tailwindcss.com/) — utility-first styling
-- [Framer Motion](https://www.framer.com/motion/) — swipe gestures and UI transitions
-- [GSAP](https://gsap.com/) — advanced animation sequences and micro-interactions
+ProjectMatch combines **deterministic matching algorithms** with **Gemini AI analysis** to recommend optimal squads.
 
-**Backend**
-- **Next.js API Routes** — lightweight server endpoints under `src/app/api` (matching, squad management, chat, notifications)
-- **Matching Engine** — candidate scoring and ranking logic in `src/lib/matchEngine.ts`
-- **Gemini Layer** — AI-driven squad synergy analysis powered by the Gemini API (`src/lib/gemini.ts`)
+- A weighted scoring engine ranks candidates against a project’s skills, availability, experience, certifications, and interests.
+- Discovery is a swipe deck so decisions stay fast.
+- Squad rules enforce a 4-person cap, unique members, and no duplicate pending invites.
+- Gemini (with a deterministic fallback) writes a qualitative synergy summary, strengths, and a recommendation on top of numeric coverage metrics.
 
-## 4. Setup Instructions
+## How It Works
+
+```
+User
+ ↓
+Project Creation
+ ↓
+Requirement Analysis
+ ↓
+AI Candidate Matching
+ ↓
+Swipe Discovery
+ ↓
+Squad Formation
+ ↓
+AI Squad Intelligence
+ ↓
+Collaboration
+```
+
+1. **User** opens ProjectMatch and works against an active project requirement.
+2. **Project Creation** captures domain, stack, hours, and experience bar (`/projects/new`).
+3. **Requirement Analysis** applies domain-specific weights (hackathons bias skills + availability; startups/research add experience and certifications).
+4. **AI Candidate Matching** scores every builder (`src/lib/matchEngine.ts`, `POST /api/match`).
+5. **Swipe Discovery** lets you pass or invite (`/discover`).
+6. **Squad Formation** creates a squad, sends invites, and accepts/declines under capacity rules (`/api/squad/*`).
+7. **AI Squad Intelligence** computes skill coverage, gaps, role diversity, and Gemini (or fallback) narrative (`/api/squad/synergy`).
+8. **Collaboration** continues in squad chat once the team is active (`/messages`).
+
+## Matching Logic
+
+The engine never returns a “black box” percentage. Each candidate gets a breakdown plus “why matched” bullets.
+
+**Factors**
+
+- **Technical skill compatibility** — required skills vs. candidate skills, weighted by proficiency (Beginner → Expert).
+- **Domain relevance** — weights change by Hackathon / Startup / Research / Open Source.
+- **Experience** — years plus past shipped project count vs. the project floor.
+- **Availability** — weekly hours vs. required commitment.
+- **Role balance** — squad synergy penalizes duplicate primary roles and rewards cross-functional coverage.
+
+Overall match scores are normalized to **30–99**. Squad readiness and skill coverage stay on a **0–100** scale.
+
+## Features
+
+- **AI Matching** — `src/lib/matchEngine.ts` ranks candidates so strongest-fit teammates surface first.
+- **Tinder-style discovery** — swipe left/right in `src/components/discover/SwipeCardDeck.tsx`.
+- **Candidate profiles** — skills, experience, and fit before you invite.
+- **Squad formation** — invite, respond, 4-person cap, no duplicate pending invites.
+- **Gemini synergy** — qualitative analysis with deterministic fallback if the API key is missing or the call fails.
+- **Team chat** — in-app messages for active squads.
+
+## Architecture
+
+**Frontend:** Next.js App Router, React, Tailwind CSS, Framer Motion, GSAP.
+
+**Backend:** Next.js API routes under `src/app/api` (match, squad create/invite/respond/synergy, chat, notifications). Persistence for the demo is in-memory server state plus `localStorage` on the client — no database.
+
+**Gemini** is called only from `src/lib/gemini.ts`, imported by the synergy API route. The key never ships to the browser.
+
+## Setup Instructions
 
 **Prerequisites:** Node.js 18+ and npm.
 
 ```bash
 npm install
+cp .env.example .env.local
+# add a real GEMINI_API_KEY, or leave the placeholder to use synergy fallback
 npm run dev
 ```
 
-The app will be available at [http://localhost:3000](http://localhost:3000).
-
-Other available scripts:
+The app is available at [http://localhost:3000](http://localhost:3000).
 
 ```bash
 npm run build   # production build
 npm run start   # run the production build
-npm run lint    # lint the codebase
+npm run lint    # ESLint (next/core-web-vitals)
+npm test        # unit tests (Vitest)
 ```
 
-## 5. Environment Variables
+## Environment Variables
 
-Create a `.env.local` file in the project root (see `.env.example` for reference):
+Create `.env.local` in the project root (see `.env.example`):
 
 ```bash
 GEMINI_API_KEY=your_gemini_api_key_here
@@ -63,17 +111,48 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 | Variable | Description |
 |---|---|
-| `GEMINI_API_KEY` | API key used by the Gemini layer to generate squad synergy insights. Keep this secret and never expose it in client-side code. |
+| `GEMINI_API_KEY` | Server-only key for squad synergy. Do **not** prefix with `NEXT_PUBLIC_`. |
 
-## 6. Deployment (Vercel)
+## Security
 
-1. Push this repository to GitHub (or your Git provider of choice).
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Vercel will auto-detect the Next.js framework — no build configuration changes are needed.
-4. Under **Project Settings → Environment Variables**, add:
-   - `GEMINI_API_KEY` = your Gemini API key
-5. Click **Deploy**. Vercel will install dependencies, run `npm run build`, and deploy the app.
-6. Once deployed, every push to the connected branch triggers an automatic redeploy.
+- API keys are stored only server-side (`process.env.GEMINI_API_KEY` in `src/lib/gemini.ts`).
+- Environment variables are loaded from `.env.local` / Vercel project settings, not from the client bundle.
+- `.env` and `.env*.local` are gitignored; `.env.example` has no real secrets.
+- No secrets are exposed in client components.
+- API routes validate payloads: required IDs, string types, squad capacity (max 4), duplicate invites, chat length, and sender membership.
+
+## Testing
+
+- **Build validation** — `npm run build`
+- **ESLint validation** — `npm run lint`
+- **API testing** — Postman collection in `postman/ProjectMatch.postman_collection.json`
+- **User flow testing** — create project → discover swipe → invite → squad synergy → messages
+- **Unit testing** — `npm test` (match scoring, ranking, squad synergy, creation rules, invitation workflow, Gemini fallback)
+
+Test files live in `tests/`.
+
+## Accessibility
+
+- Keyboard navigation (focusable controls, Escape to close profile modal, skip-to-content link)
+- Reduced motion support (`prefers-reduced-motion` in `src/app/globals.css`)
+- Responsive layouts (desktop nav + mobile top/bottom bars)
+- Semantic HTML (`main`, `nav` with labels, `form` labels, dialogs with `aria-modal`)
+- Accessible labels on icon buttons, logo home links, chat composer, and skill chips
+
+## Deployment (Vercel)
+
+1. Push this repository to GitHub.
+2. Import at [vercel.com/new](https://vercel.com/new).
+3. Next.js is auto-detected.
+4. Add `GEMINI_API_KEY` under **Project Settings → Environment Variables**.
+5. Deploy. Each push to the connected branch redeploys.
+
+## Future Improvements
+
+- Real authentication (session or OAuth) instead of the demo `user-self` identity
+- Database persistence (replace in-memory server state and `localStorage`)
+- WebSocket collaboration for live chat and invite status
+- Verified developer profiles (GitHub/LinkedIn proof, not mock data)
 
 ## License
 

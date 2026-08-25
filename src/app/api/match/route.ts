@@ -1,22 +1,22 @@
 import { NextResponse } from 'next/server';
 import { rankCandidatesForProject } from '@/lib/matchEngine';
+import { parseMatchRequirement } from '@/lib/matchPayload';
 import { serverState } from '@/lib/serverState';
-import { ProjectRequirement } from '@/types';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const requirement: ProjectRequirement = body;
+    const parsed = parseMatchRequirement(body);
 
-    if (!requirement || !requirement.title) {
+    if (!parsed.ok) {
       return NextResponse.json(
-        { success: false, error: 'Invalid project requirement payload' },
+        { success: false, error: parsed.error },
         { status: 400 }
       );
     }
 
     const candidates = serverState.getCandidates();
-    const ranked = rankCandidatesForProject(candidates, requirement);
+    const ranked = rankCandidatesForProject(candidates, parsed.requirement);
 
     return NextResponse.json({
       success: true,

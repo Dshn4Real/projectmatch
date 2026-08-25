@@ -5,18 +5,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useStore } from '@/components/app/StoreProvider';
 import { INITIAL_CANDIDATES } from '@/lib/mockData';
-import { GlassCard } from '@/components/app/GlassCard';
-import { Badge } from '@/components/app/Badge';
 import { Button } from '@/components/app/Button';
 import {
   Send,
   Sparkles,
-  Users,
-  Shield,
-  Circle,
   Hash,
-  Paperclip,
-  CheckCircle2,
 } from 'lucide-react';
 import { formatTimeAgo } from '@/lib/utils';
 
@@ -174,6 +167,7 @@ export default function MessagesPage() {
           type="text"
           value={inputMessage}
           onChange={(e) => setInputMessage(e.target.value)}
+          aria-label="Message the squad"
           placeholder={`Message ${squad?.customName || 'squad'}...`}
           className="flex-1 bg-white border border-ink-soft/10 rounded-2xl px-4 py-3 text-sm text-ink placeholder:text-ink-muted/50 focus:outline-none focus:border-violet-400 transition-colors"
         />

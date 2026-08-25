@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, message: 'All marked as read' });
     }
 
-    if (notificationId) {
+    if (typeof notificationId === 'string' && notificationId.trim()) {
       serverState.markNotificationRead(notificationId);
       return NextResponse.json({ success: true, message: 'Notification marked as read' });
     }

@@ -1,19 +1,30 @@
 import { NextResponse } from 'next/server';
 import { serverState } from '@/lib/serverState';
+import { evaluateInvitationResponse } from '@/lib/squadRules';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const { invitationId, response: userAction } = body;
 
-    if (!invitationId || !userAction || !['accepted', 'declined'].includes(userAction)) {
+    const invitation =
+      typeof invitationId === 'string' ? serverState.getInvitationById(invitationId) : undefined;
+    const squad = invitation ? serverState.getSquadById(invitation.squadId) : undefined;
+
+    const evaluation = evaluateInvitationResponse({
+      invitationId,
+      response: userAction,
+      invitation,
+      squad,
+    });
+
+    if (!evaluation.ok) {
       return NextResponse.json(
-        { success: false, error: 'Valid invitationId and response (accepted/declined) are required' },
-        { status: 400 }
+        { success: false, error: evaluation.error },
+        { status: evaluation.status }
       );
     }
 
-    const invitation = serverState.getInvitationById(invitationId);
     if (!invitation) {
       return NextResponse.json(
         { success: false, error: 'Invitation not found' },
@@ -21,32 +32,25 @@ export async function POST(request: Request) {
       );
     }
 
-    if (invitation.status !== 'pending') {
-      return NextResponse.json(
-        { success: false, error: `Invitation is already ${invitation.status}` },
-        { status: 400 }
-      );
-    }
-
-    invitation.status = userAction;
+    invitation.status = evaluation.action;
     serverState.updateInvitation(invitation);
 
-    const squad = serverState.getSquadById(invitation.squadId);
+    const currentSquad = serverState.getSquadById(invitation.squadId);
     const candidate = serverState.getCandidateById(invitation.candidateId);
 
-    if (squad && userAction === 'accepted') {
-      if (!squad.memberIds.includes(invitation.candidateId)) {
-        squad.memberIds.push(invitation.candidateId);
+    if (currentSquad && evaluation.action === 'accepted') {
+      if (!currentSquad.memberIds.includes(invitation.candidateId)) {
+        currentSquad.memberIds.push(invitation.candidateId);
       }
 
       // Check if squad is now full or all pending invitations accepted
-      const squadInvs = serverState.getInvitationsBySquad(squad.id);
+      const squadInvs = serverState.getInvitationsBySquad(currentSquad.id);
       const pendingCount = squadInvs.filter((i) => i.status === 'pending').length;
 
-      if (squad.memberIds.length >= 4 || (squad.memberIds.length >= 2 && pendingCount === 0)) {
-        squad.status = 'active';
+      if (currentSquad.memberIds.length >= 4 || (currentSquad.memberIds.length >= 2 && pendingCount === 0)) {
+        currentSquad.status = 'active';
       }
-      serverState.updateSquad(squad);
+      serverState.updateSquad(currentSquad);
 
       // Create notification
       serverState.addNotification({
@@ -54,17 +58,17 @@ export async function POST(request: Request) {
         userId: 'user-self',
         type: 'accepted',
         title: `${candidate?.name || 'Candidate'} joined the squad!`,
-        body: `${candidate?.name || 'Candidate'} accepted your invite. Total members: ${squad.memberIds.length}/4.`,
+        body: `${candidate?.name || 'Candidate'} accepted your invite. Total members: ${currentSquad.memberIds.length}/4.`,
         read: false,
         createdAt: new Date().toISOString(),
-        data: { squadId: squad.id, candidateId: invitation.candidateId },
+        data: { squadId: currentSquad.id, candidateId: invitation.candidateId },
       });
 
       // If active now, send celebration message
-      if (squad.status === 'active') {
+      if (currentSquad.status === 'active') {
         serverState.addMessage({
           id: `msg-sys-${Date.now()}`,
-          squadId: squad.id,
+          squadId: currentSquad.id,
           senderId: 'system',
           message: '🎉 Squad formed. Start building.',
           createdAt: new Date().toISOString(),
@@ -76,10 +80,10 @@ export async function POST(request: Request) {
           userId: 'user-self',
           type: 'squad_formed',
           title: '🎉 Squad Active!',
-          body: `All positions locked for "${squad.customName || 'Your Squad'}". Ready to build.`,
+          body: `All positions locked for "${currentSquad.customName || 'Your Squad'}". Ready to build.`,
           read: false,
           createdAt: new Date().toISOString(),
-          data: { squadId: squad.id },
+          data: { squadId: currentSquad.id },
         });
       }
     }
@@ -88,7 +92,7 @@ export async function POST(request: Request) {
       success: true,
       data: {
         invitation,
-        squad,
+        squad: currentSquad,
       },
     });
   } catch (error) {

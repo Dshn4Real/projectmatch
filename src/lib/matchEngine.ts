@@ -8,6 +8,11 @@ interface DomainWeights {
   interest: number;
 }
 
+/**
+ * Domain-specific scoring weights. Hackathon scoring favors skills + availability;
+ * Startup/Research shift more weight onto experience and certifications.
+ * Weights always sum to 1.0 so overallScore stays comparable across domains.
+ */
 const DOMAIN_WEIGHTS: Record<ProjectDomain, DomainWeights> = {
   Hackathon: {
     skill: 0.45,
@@ -149,7 +154,8 @@ export function evaluateCandidateMatch(
     certificationScore * weights.certification +
     interestScore * weights.interest;
 
-  // Normalize to 30 - 99 range
+  // Normalize to 30–99 so weak matches still appear usable in the swipe deck
+  // and perfect matches never display as an unbelievable 100.
   const normalizedOverall = Math.min(99, Math.max(30, Math.round(rawWeightedScore)));
 
   // Generate whyMatched insights
