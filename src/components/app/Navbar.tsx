@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
@@ -59,16 +60,13 @@ export function Navbar() {
           href="/"
           className="pointer-events-auto flex items-center gap-2.5 px-4 py-2 rounded-2xl glass-panel border border-ink-soft/10 hover:border-violet-300/50 transition-colors shadow-[0_12px_32px_-16px_rgba(30,27,75,0.25)] backdrop-blur-xl group"
         >
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-violet-500/20 group-hover:scale-105 transition-transform">
-            <Sparkles className="w-4 h-4 text-white" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-semibold text-sm tracking-tight text-ink flex items-center gap-1.5">
-              PROJECTMATCH
-              <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-violet-100 text-violet-700 border border-violet-200">
-                AI SQUAD
-              </span>
-            </span>
+          <div className="relative w-[150px] h-8">
+            <Image
+              src="/branding/projectmatch-logo.png"
+              alt="ProjectMatch"
+              fill
+              className="object-contain"
+            />
           </div>
         </Link>
 
@@ -163,10 +161,9 @@ export function Navbar() {
       {/* Mobile Top Bar */}
       <header className="fixed top-0 left-0 right-0 z-40 flex md:hidden items-center justify-between px-4 py-3 glass-panel border-b border-ink-soft/[0.08] backdrop-blur-xl bg-white/75">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-violet-600 to-cyan-500 flex items-center justify-center shadow">
-            <Sparkles className="w-3.5 h-3.5 text-white" />
+          <div className="relative w-28 h-7">
+            <Image src="/branding/projectmatch-logo.png" alt="ProjectMatch" fill className="object-contain" />
           </div>
-          <span className="font-bold text-xs tracking-wider text-ink">PROJECTMATCH</span>
         </Link>
         <Link
           href="/notifications"

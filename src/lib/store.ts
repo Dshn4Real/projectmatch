@@ -11,7 +11,7 @@ import { INITIAL_CANDIDATES, INITIAL_PROJECT, DEMO_PROJECTS } from './mockData';
 export const CURRENT_USER: CandidateProfile = {
   id: 'user-self',
   name: 'Dishaun Jose',
-  avatar: '/avatar/Screenshot 2026-08-25 131730.png',
+  avatar: '/avatars/dishaun.png',
   primaryRole: 'Frontend',
   headline: 'CSE Student',
   bio: 'CSE student building full-stack, AI-powered products. Exploring React and Python to ship fast, thoughtful prototypes with real teams.',
