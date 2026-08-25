@@ -60,7 +60,7 @@ export function Navbar() {
           href="/"
           className="pointer-events-auto flex items-center gap-2.5 px-4 py-2 rounded-2xl glass-panel border border-ink-soft/10 hover:border-violet-300/50 transition-colors shadow-[0_12px_32px_-16px_rgba(30,27,75,0.25)] backdrop-blur-xl group"
         >
-          <div className="relative w-[150px] h-8">
+          <div className="relative w-[200px] h-12">
             <Image
               src="/branding/projectmatch-logo.png"
               alt="ProjectMatch"
@@ -161,7 +161,7 @@ export function Navbar() {
       {/* Mobile Top Bar */}
       <header className="fixed top-0 left-0 right-0 z-40 flex md:hidden items-center justify-between px-4 py-3 glass-panel border-b border-ink-soft/[0.08] backdrop-blur-xl bg-white/75">
         <Link href="/" className="flex items-center gap-2">
-          <div className="relative w-28 h-7">
+          <div className="relative w-28 h-8">
             <Image src="/branding/projectmatch-logo.png" alt="ProjectMatch" fill className="object-contain" />
           </div>
         </Link>
